@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>oops - clipboard history, key remapping and display tools for your Mac</title>
-  <meta name="description" content="oops is a quiet menu-bar app for macOS: clipboard history with a hold-to-cycle popup, keyboard remapping with Caps Lock shortcuts, keep awake and window shortcuts. Free and open source.">
+  <meta name="description" content="oops is a quiet menu-bar app for macOS: clipboard history with a hold-to-cycle popup, keyboard remapping with Caps Lock shortcuts, keep awake and window shortcuts. Free.">
   <meta name="color-scheme" content="light dark">
   <meta property="og:title" content="oops for Mac">
   <meta property="og:description" content="Clipboard history, keyboard remapping and display tools in one quiet menu-bar app.">
@@ -46,7 +46,7 @@
             <a class="button" href="https://github.com/nambtit/oops-app.site/releases/latest/download/oops.dmg">Download for Mac</a>
             <a class="button secondary" href="#install">How to install</a>
           </div>
-          <p class="fineprint">Version <span data-version>0.1.0</span> &middot; macOS 15 Sequoia or later &middot; Apple silicon &middot; Free and open source (MIT)</p>
+          <p class="fineprint">Version <span data-version>0.1.0</span> &middot; macOS 15 Sequoia or later &middot; Apple silicon &middot; Free (MIT License)</p>
           <p class="fineprint"><a href="https://github.com/nambtit/oops-app.site/releases">All releases and release notes</a></p>
         </div>
       </div>
@@ -201,9 +201,18 @@
         <h2>Questions</h2>
         <details>
           <summary>Why does macOS say it cannot verify oops?</summary>
-          <p>Apple only skips that warning for apps signed with a paid Apple Developer ID and checked by Apple
-            (notarized). oops is a free project without one yet, so macOS asks you to confirm once with Open Anyway.
-            The full source code is open, so anyone can check what the app does.</p>
+          <p>To open without that warning, an app has to be signed with an Apple Developer ID and checked by Apple
+            (notarized). A Developer ID needs a membership in the Apple Developer Program, which costs 99 US dollars a
+            year. oops is a free project made in spare time, and I cannot afford the membership at this point.</p>
+          <p>So oops is signed with my own certificate instead of one from Apple. macOS cannot check that certificate,
+            so it asks you once per version to confirm that you want to open oops: click Done, then Open Anyway in
+            System Settings &gt; Privacy &amp; Security (the <a href="#install">install guide</a> shows each step).
+            Nothing else changes: the app works exactly the same.</p>
+          <p>Every release is signed with the same certificate, so macOS keeps your permissions when you update, and
+            each release lists the SHA-256 checksum of its download, so you can check that the file you got is the one
+            published. Run <code>shasum -a 256 ~/Downloads/oops.dmg</code> in Terminal and compare.</p>
+          <p>If enough people <a href="#support">sponsor oops</a> to cover the membership, the next release will be
+            notarized and this step goes away.</p>
         </details>
         <details>
           <summary>Does oops send my clipboard or keystrokes anywhere?</summary>
@@ -284,7 +293,7 @@
 
   <footer class="bottom">
     <div class="wrap bottom-row">
-      <p>&copy; 2026 nambtit. oops is free software under the <a href="https://opensource.org/license/mit">MIT License</a>.
+      <p>&copy; 2026 nambtit. oops is free, under the <a href="https://opensource.org/license/mit">MIT License</a>.
         <a href="#report">Report a problem</a> &middot; <a href="#support">Support oops</a></p>
       <p>Inspired by Microsoft PowerToys, Flycut and KeepingYouAwake. Not affiliated with Apple.</p>
     </div>

@@ -56,4 +56,4 @@ with [Wise](https://wise.com/pay/me/namb19). Thank you!
 
 ## License
 
-Free and open source under the [MIT License](LICENSE).
+Free, under the [MIT License](LICENSE). The source code will be published later.
