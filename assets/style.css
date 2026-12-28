@@ -109,6 +109,10 @@ kbd {
   font: 600 15px/1.4 var(--font); text-align: center;
   background: var(--kbd-bg); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px;
 }
+pre { background: var(--kbd-bg); border-radius: 10px; padding: 14px 16px; overflow-x: auto; }
+pre code { background: none; padding: 0; font-size: 14px; line-height: 1.6; }
+#homebrew { margin-top: 36px; }
+.note code { white-space: nowrap; }
 code { font: 15px var(--mono); background: var(--kbd-bg); padding: 1px 5px; border-radius: 5px; word-break: break-word; }
 
 /* Gallery */

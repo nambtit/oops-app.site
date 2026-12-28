@@ -41,6 +41,14 @@ Everything stays on your Mac: no network connections, no analytics.
 The [step-by-step guide](https://nambtit.github.io/oops-app.site/#install) covers each screen, updating and
 uninstalling.
 
+Or with [Homebrew](https://brew.sh):
+
+```sh
+brew tap nambtit/oops https://github.com/nambtit/oops-app.site
+brew trust nambtit/oops
+brew install --cask nambtit/oops/oops
+```
+
 Requires macOS 15 Sequoia or later on a Mac with Apple silicon.
 
 ## Help and feedback

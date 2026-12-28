@@ -173,6 +173,15 @@
           </li>
         </ol>
 
+        <h3 id="homebrew">Or install with Homebrew</h3>
+        <p>If you use <a href="https://brew.sh">Homebrew</a>, run these in Terminal, then continue with steps 2 to 4 above:</p>
+        <pre><code>brew tap nambtit/oops https://github.com/nambtit/oops-app.site
+brew trust nambtit/oops
+brew install --cask nambtit/oops/oops</code></pre>
+        <p class="note"><code>brew trust</code> is needed once: Homebrew only updates apps from taps you trust. Update later with
+          <code>brew upgrade --cask oops</code>, and uninstall with <code>brew uninstall --cask oops</code> (add
+          <code>--zap</code> to also remove settings, rules and clipboard history).</p>
+
         <h3 id="requirements">Requirements</h3>
         <ul>
           <li>macOS 15 Sequoia or later.</li>
