@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>oops - clipboard history, key remapping and display tools for your Mac</title>
+  <meta name="description" content="oops is a quiet menu-bar app for macOS: clipboard history with a hold-to-cycle popup, keyboard remapping with Caps Lock shortcuts, keep awake and window shortcuts. Free and open source.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="oops for Mac">
+  <meta property="og:description" content="Clipboard history, keyboard remapping and display tools in one quiet menu-bar app.">
+  <meta property="og:image" content="assets/icon-512.png">
+  <link rel="icon" type="image/png" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="#">
+        <img src="assets/favicon-64.png" alt="" width="28" height="28">
+        <span>oops</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+        <a href="#report">Report a problem</a>
+        <a href="#support">Support</a>
+        <a class="nav-download" href="#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="download">
+      <div class="wrap hero-row">
+        <img class="hero-icon" src="assets/icon-512.png" alt="The oops app icon: a banana tree" width="200" height="200">
+        <div>
+          <h1>oops</h1>
+          <p class="lead">Clipboard history, keyboard remapping and display tools for your Mac, in one quiet menu-bar app.</p>
+          <div class="cta">
+            <!-- RELEASE: the download link and version below are updated with each release. -->
+            <a class="button" href="https://github.com/nambtit/oops-app.site/releases/latest/download/oops.dmg">Download for Mac</a>
+            <a class="button secondary" href="#install">How to install</a>
+          </div>
+          <p class="fineprint">Version <span data-version>0.1.0</span> &middot; macOS 15 Sequoia or later &middot; Apple silicon &middot; Free and open source (MIT)</p>
+          <p class="fineprint"><a href="https://github.com/nambtit/oops-app.site/releases">All releases and release notes</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="wrap">
+        <h2>Three small tools, one app</h2>
+        <p class="section-lead">oops lives in the menu bar as a small banana tree. It replaces a clipboard manager, a key
+          remapper and a keep-awake utility with one Settings window, one permission setup and one settings backup.</p>
+
+        <div class="feature">
+          <div class="feature-text">
+            <h3>Clipboard history</h3>
+            <p>Hold <kbd>&#x2325;</kbd><kbd>&#x2318;</kbd><kbd>,</kbd> and tap it again to step back through what you copied; let
+              go to paste. Press <kbd>S</kbd> to search instead.</p>
+            <ul>
+              <li>Pin the snippets you use every day.</li>
+              <li>Passwords and other text that apps mark as concealed are never kept.</li>
+              <li>Skip apps you choose, keep history in memory only, or save it across launches.</li>
+            </ul>
+          </div>
+          <img class="shot" src="assets/screens/clipboard.png" alt="oops Settings, Clipboard tab: keep clipboard history, the shortcut, history size, and popup options" width="560" height="600">
+        </div>
+
+        <div class="feature reverse">
+          <div class="feature-text">
+            <h3>Keyboard remapping and Caps Lock shortcuts</h3>
+            <p>Turn a key or shortcut into another key, a shortcut, some text or an app to open, in every app or just one.
+              Simple key swaps run at system level, so they work everywhere, even in password fields.</p>
+            <ul>
+              <li><strong>Caps Lock shortcuts:</strong> Caps Lock becomes a key for your own shortcuts. Hold it and press a
+                key; no app uses it, so they never clash. Shortcuts show the Caps Lock symbol <kbd>&#x21EA;</kbd>.</li>
+              <li>A rule editor with "Try it", so you see what a rule does before you save it.</li>
+              <li>Remapping runs in a small background helper, so it keeps working while oops updates or restarts.</li>
+            </ul>
+          </div>
+          <img class="shot" src="assets/screens/keyboard.png" alt="oops Settings, Keyboard tab: remapping on, and Use Caps Lock for shortcuts" width="560" height="435">
+        </div>
+
+        <div class="feature">
+          <div class="feature-text">
+            <h3>Display: keep awake and windows</h3>
+            <p>Keep your Mac awake for a while or until you say so, from the menu or a shortcut. It turns itself off on low
+              battery, in Low Power Mode or when you switch users, if you like.</p>
+            <ul>
+              <li>Window shortcuts: left half, right half, fill, center, move to the next display.</li>
+              <li>The pointer follows the window you switch to, even onto another display.</li>
+            </ul>
+          </div>
+          <img class="shot" src="assets/screens/display-windows.png" alt="oops Settings, Display tab: window shortcuts with Caps Lock, and the Pointer section" width="560" height="600">
+        </div>
+
+        <div class="privacy">
+          <h3>Private by design</h3>
+          <p>Everything stays on your Mac. oops makes no network connections and collects no analytics, and its build fails if
+            networking code ever appears. Clipboard history is stored only in your Library folder, readable only by you.
+            The keyboard helper sees key presses to apply your rules; it never stores or sends them.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section id="screenshots" class="section alt">
+      <div class="wrap">
+        <h2>Screenshots</h2>
+        <div class="gallery">
+          <figure>
+            <img src="assets/screens/general.png" alt="General tab: app version, launch at login, menu bar icon style, permissions" width="560" height="600">
+            <figcaption>General: permissions at a glance, menu bar icon style, settings backup.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/screens/display-keep-awake.png" alt="Display tab: keep awake now, default duration, shortcut and durations" width="560" height="600">
+            <figcaption>Display: keep awake for a duration from your own list.</figcaption>
+          </figure>
+          <figure>
+            <img class="glyphs" src="assets/menubar-glyphs.png" alt="The menu bar icon in its states: normal, keeping awake, paused and needing attention, on light and dark menu bars" width="528" height="192">
+            <figcaption>The menu bar icon shows state: awake (a sun), paused (faded), or a warning when something needs you.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section id="install" class="section">
+      <div class="wrap narrow">
+        <h2>Install</h2>
+        <p class="section-lead">oops is free and not sold through the App Store, and it is not notarized by Apple yet. macOS asks you
+          to confirm once that you want to open it. These steps take about two minutes.</p>
+
+        <ol class="steps">
+          <li>
+            <h3>Download and copy</h3>
+            <p><a href="https://github.com/nambtit/oops-app.site/releases/latest/download/oops.dmg">Download oops.dmg</a>,
+              open it, and drag <strong>oops</strong> into the <strong>Applications</strong> folder. Then eject the disk image.</p>
+          </li>
+          <li>
+            <h3>Open it once, then allow it</h3>
+            <p>Open oops from Applications. macOS says it cannot verify the app; click <strong>Done</strong> (not Move to Trash).</p>
+            <p>Open <strong>System Settings &gt; Privacy &amp; Security</strong>, scroll to <strong>Security</strong>, and click
+              <strong>Open Anyway</strong> next to the message about oops. Confirm with your password, then click
+              <strong>Open Anyway</strong> once more. You only do this once per version.</p>
+            <p class="note">Please do not turn Gatekeeper off or run commands that remove the quarantine flag; Open Anyway
+              is the safe way and affects only oops.</p>
+          </li>
+          <li>
+            <h3>Give it the access it needs</h3>
+            <p>oops opens its Settings on first launch. Under <strong>General &gt; Permissions</strong>:</p>
+            <ul>
+              <li><strong>Accessibility:</strong> click <strong>Grant...</strong> and turn on oops in System Settings. Needed to
+                paste into apps, remap keys and move windows.</li>
+              <li><strong>Paste access:</strong> the first time oops reads the clipboard, macOS asks; choose
+                <strong>Always Allow</strong> (or set it under Privacy &amp; Security &gt; Paste from Other Apps).</li>
+              <li><strong>Background item:</strong> macOS notes that oops added a background item. Keep it allowed in
+                <strong>General &gt; Login Items</strong>; it runs the keyboard helper.</li>
+            </ul>
+          </li>
+          <li>
+            <h3>Start using it</h3>
+            <p>Copy a few things, then hold <kbd>&#x2325;</kbd><kbd>&#x2318;</kbd> and tap <kbd>,</kbd> to step through them;
+              let go to paste. To use Caps Lock for shortcuts, turn it on under <strong>Keyboard</strong>. Turn on
+              <strong>Launch at login</strong> under General to have oops ready after a restart.</p>
+          </li>
+        </ol>
+
+        <h3 id="requirements">Requirements</h3>
+        <ul>
+          <li>macOS 15 Sequoia or later.</li>
+          <li>A Mac with Apple silicon (M1 or later). Intel Macs are not supported.</li>
+        </ul>
+
+        <h3 id="update">Updating</h3>
+        <p>Quit oops from its menu, download the new version and drag it into Applications, replacing the old one. Open it
+          and confirm with Open Anyway again if macOS asks. Your settings, rules and clipboard history stay.</p>
+
+        <h3 id="uninstall">Uninstalling</h3>
+        <ol>
+          <li>Quit oops from its menu.</li>
+          <li>In Terminal, run <code>/Applications/oops.app/Contents/MacOS/oops --uninstall</code>. It stops the keyboard
+            helper and clears the key mappings oops set.</li>
+          <li>Move oops from Applications to the Trash.</li>
+          <li>Optional, to remove your settings, rules and clipboard history too: delete the folder
+            <code>~/Library/Application Support/tools-oops</code>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section alt">
+      <div class="wrap narrow">
+        <h2>Questions</h2>
+        <details>
+          <summary>Why does macOS say it cannot verify oops?</summary>
+          <p>Apple only skips that warning for apps signed with a paid Apple Developer ID and checked by Apple
+            (notarized). oops is a free project without one yet, so macOS asks you to confirm once with Open Anyway.
+            The full source code is open, so anyone can check what the app does.</p>
+        </details>
+        <details>
+          <summary>Does oops send my clipboard or keystrokes anywhere?</summary>
+          <p>No. oops makes no network connections at all. Clipboard history stays in a file in your Library folder that
+            only you can read, and the keyboard helper never stores or sends what you type.</p>
+        </details>
+        <details>
+          <summary>What happens to Caps Lock?</summary>
+          <p>Nothing, unless you turn on Caps Lock shortcuts in Settings. Then holding Caps Lock and pressing a key runs
+            one of your shortcuts, and Caps Lock no longer turns on capitals. Turn it off again any time.</p>
+        </details>
+        <details>
+          <summary>Why does oops need Accessibility access?</summary>
+          <p>To paste the item you pick into the app you were using, to remap keys, and to move windows. macOS lets apps
+            do these things only with your permission.</p>
+        </details>
+        <details>
+          <summary>Does it work on an Intel Mac?</summary>
+          <p>Not yet. oops is built for Apple silicon only.</p>
+        </details>
+        <details>
+          <summary>Something does not work.</summary>
+          <p>Open oops Settings &gt; General and check the permissions first; each shows whether it is granted and has a
+            button to fix it. If that does not help, <a href="#report">report the problem</a>.</p>
+        </details>
+      </div>
+    </section>
+    <!-- Report a problem -->
+    <section id="report" class="section">
+      <div class="wrap narrow">
+        <h2>Report a problem</h2>
+        <p class="section-lead">Found a bug or have an idea? Reports go to GitHub Issues, where you can follow the fix. You need a
+          free GitHub account.</p>
+        <ol class="steps">
+          <li>
+            <h3>Check the basics</h3>
+            <p>In oops Settings &gt; General, every permission should say Granted or Always allowed. Many problems are a
+              missing permission, and each one has a button to fix it.</p>
+          </li>
+          <li>
+            <h3>Copy the diagnostics</h3>
+            <p>Click <strong>Copy Diagnostics</strong> at the top of Settings &gt; General. It copies the oops and macOS
+              versions and the state of each module. It never includes your clipboard history or anything you typed.</p>
+          </li>
+          <li>
+            <h3>Open a report</h3>
+            <p>Say what you did, what you expected and what happened instead, and paste the diagnostics. Please never paste
+              passwords or real clipboard contents; made-up text that shows the problem is best.</p>
+            <div class="cta">
+              <a class="button" href="https://github.com/nambtit/oops-app.site/issues/new?template=bug_report.yml">Report a bug</a>
+              <a class="button secondary" href="https://github.com/nambtit/oops-app.site/issues/new?template=feature_request.yml">Suggest an idea</a>
+            </div>
+          </li>
+        </ol>
+        <p class="note">Found a security problem? Please do not open a public issue. Report it privately through
+          <a href="https://github.com/nambtit/oops-app.site/security/advisories/new">GitHub's private vulnerability reporting</a>.</p>
+      </div>
+    </section>
+
+    <!-- Support -->
+    <section id="support" class="section alt">
+      <div class="wrap narrow support-row">
+        <div>
+          <h2>Support oops</h2>
+          <p class="section-lead">oops is free, with no ads and no tracking. If it saves you time, you can support its
+            development, once or monthly. Thank you!</p>
+          <div class="cta">
+            <a class="button" href="https://github.com/sponsors/nambtit">&#x2665; Sponsor on GitHub</a>
+            <a class="button secondary" href="https://wise.com/pay/me/namb19">Tip with Wise</a>
+          </div>
+          <p class="fineprint">GitHub Sponsors takes any card. Wise works for people with a Wise account (Wisetag
+            <strong>@namb19</strong>); on a computer, scan the code with your phone's camera.</p>
+        </div>
+        <img class="qr" src="assets/wise-qr.png" alt="QR code that opens the Wise payment page for @namb19" width="199" height="240">
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <div class="wrap bottom-row">
+      <p>&copy; 2026 nambtit. oops is free software under the <a href="https://opensource.org/license/mit">MIT License</a>.
+        <a href="#report">Report a problem</a> &middot; <a href="#support">Support oops</a></p>
+      <p>Inspired by Microsoft PowerToys, Flycut and KeepingYouAwake. Not affiliated with Apple.</p>
+    </div>
+  </footer>
+</body>
+</html>

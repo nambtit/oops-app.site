@@ -1,0 +1,55 @@
+name: Bug report
+description: Something in oops does not work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. First check oops Settings > General: every permission should say Granted or
+        Always allowed. Please never paste passwords or real clipboard contents; made-up text that shows the problem is best.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+      placeholder: |
+        1. Held Option-Command-comma and tapped comma twice
+        2. Let go
+        Expected: the second item is pasted. Instead: nothing was pasted.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Clipboard history
+        - Keyboard remapping or Caps Lock shortcuts
+        - Display (keep awake, windows, pointer)
+        - Install, update or permissions
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Click Copy Diagnostics in oops Settings > General and paste it here. It holds versions and states only, never clipboard contents.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often does it happen?
+      options:
+        - Every time
+        - Sometimes
+        - Once so far
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This report contains no passwords and no real clipboard contents.
+          required: true

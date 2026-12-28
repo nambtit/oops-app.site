@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/nambtit/oops-app.site/security/advisories/new
+    about: Please report security problems privately, not in a public issue.
+  - name: Install and first-run guide
+    url: https://nambtit.github.io/oops-app.site/#install
+    about: Opening oops the first time, permissions, updating and uninstalling.
