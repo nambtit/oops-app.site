@@ -14,8 +14,9 @@
   --mono: ui-monospace, "SF Mono", Menlo, monospace;
 }
 
+/* Dark follows the system unless the visitor picked a theme with the header toggle (html[data-theme]). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #161617;
     --bg-alt: #1d1d1f;
     --text: #f5f5f7;
@@ -27,6 +28,19 @@
     --kbd-bg: #2c2c2e;
   }
 }
+:root[data-theme="dark"] {
+  --bg: #161617;
+  --bg-alt: #1d1d1f;
+  --text: #f5f5f7;
+  --muted: #a1a1a6;
+  --line: #3a3a3c;
+  --accent: #e0b040;
+  --accent-text: #1d1d1f;
+  --card: #232325;
+  --kbd-bg: #2c2c2e;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
 
@@ -97,7 +111,40 @@ h3 { font-size: 22px; margin: 0 0 8px; }
 }
 
 .center { text-align: center; }
+.theme-toggle { flex: none; width: 34px; height: 34px; margin-left: 12px; padding: 7px; border: 1px solid var(--line); border-radius: 50%;
+  background: none; color: var(--text); cursor: pointer; }
+.theme-toggle svg { display: block; width: 100%; height: 100%; }
+.theme-toggle:hover { border-color: var(--accent); }
 .film + .fineprint { margin-top: 12px; }
+.film-frame + .chapters + .fineprint { margin-top: 10px; }
+.film[hidden], .film-live[hidden] { display: none; }
+/* The live film: the 1920x1080 stage scaled into a 16:9 box, with the page's own controls over it. */
+.film-live { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius); background: #ebe7df;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18), 0 0 0 1px var(--line); }
+.film-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0; transform-origin: 0 0;
+  pointer-events: none; }
+.film-live button { border: 0; cursor: pointer; color: #fff; background: none; padding: 0; }
+.film-live svg { display: block; width: 100%; height: 100%; }
+.film-big { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; padding: 20px !important;
+  border-radius: 50%; background: rgba(20, 20, 22, 0.62) !important; }
+.film-live:not(.paused) .film-big { display: none; }
+.film-bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 22px 16px 12px;
+  background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6)); color: #fff; opacity: 0; transition: opacity 0.2s; }
+.film-live.paused .film-bar, .film-live:hover .film-bar, .film-live:focus-within .film-bar { opacity: 1; }
+.film-bar button { width: 26px; height: 26px; flex: none; }
+.film-seek { flex: 1; accent-color: #e0b040; }
+.film-time { font-size: 13px; font-variant-numeric: tabular-nums; }
+.chapters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+.chapters button { font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line);
+  background: none; color: var(--text); cursor: pointer; }
+.chapters button:hover { border-color: var(--accent); }
+@media (max-width: 560px) {
+  .film-big { width: 56px; height: 56px; margin: -28px 0 0 -28px; padding: 14px !important; }
+  .film-bar { gap: 8px; padding: 14px 10px 8px; }
+  .film-bar button { width: 22px; height: 22px; }
+  .film-time { display: none; }
+  .chapters button { font-size: 13px; padding: 5px 11px; }
+}
 #features h2 { margin-bottom: 40px; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .card {
@@ -110,9 +157,27 @@ h3 { font-size: 22px; margin: 0 0 8px; }
 .card p { margin: 0; font-size: 15px; color: var(--muted); }
 #screenshots h2 { margin-bottom: 40px; }
 .gallery figcaption { text-align: center; }
+.flow-sub { color: var(--muted); margin: -8px 0 32px; }
+.flow { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+.flow li { position: relative; }
+/* A "+" between moves at the image's middle: half the 16:9 image's height down (padding is relative to the width). */
+.flow li + li::before { content: "+"; position: absolute; left: -30px; top: 0; width: 20px; height: 0; padding-top: 28.125%;
+  display: flex; align-items: center; justify-content: center; line-height: 0; font-size: 26px; font-weight: 600; color: var(--accent); }
+/* A card's live picture: the film's tiles (tiles.css) in a 400x225 box that flow.js scales to the card's width. */
+.flow-vis { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #ebe7df;
+  --accent: #177a5d; --accent-ink: #157a5f; --accent-glow: #2bd19b; --screen-text: #e8e9ec; --screen-sub: #a3a8b2; --sans: var(--font); }
+.flow-vis-in { position: absolute; left: 0; top: 0; width: 400px; height: 225px; transform-origin: 0 0; display: flex;
+  flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.flow-vis .vis { position: relative; width: 352px; height: 104px; flex: none; border-radius: 12px; background: #16181c;
+  overflow: hidden; color: var(--screen-text); font-family: var(--sans); }
+.flow h3 { font-size: 20px; margin: 16px 0 8px; color: var(--accent); }
+.flow p { margin: 0 0 8px; font-size: 15px; color: var(--muted); }
+.flow p strong { display: block; color: var(--text); font-size: 15px; }
+.flow-together { max-width: 760px; margin: 32px auto 0; font-size: 15px; color: var(--muted); }
 .trust-title { font-size: 28px; margin: 72px 0 28px; }
 .trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; list-style: none; padding: 0; margin: 0; }
-.trust li { border-top: 2px solid var(--accent); padding-top: 12px; }
+.trust li { border-top: 2px solid var(--accent); padding-top: 16px; }
+.trust-icon { display: block; width: 30px; height: 30px; margin-bottom: 10px; color: var(--accent); }
 .trust strong { display: block; font-size: 24px; }
 .trust span { font-size: 14px; color: var(--muted); }
 #install details, #faq details { margin-top: 8px; }
@@ -200,5 +265,7 @@ details p { color: var(--muted); margin: 10px 0 0; }
   .gallery { grid-template-columns: 1fr; }
   .quick-steps, .facts { justify-content: center; }
   .cards { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: 1fr; gap: 36px; }
+  .flow li + li::before { left: 50%; top: -30px; height: 24px; padding-top: 0; transform: translateX(-50%); }
   .trust { grid-template-columns: 1fr 1fr; }
 }

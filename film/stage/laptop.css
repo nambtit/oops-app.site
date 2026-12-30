@@ -1,0 +1,37 @@
+/* The laptop's HTML parts in 3D: the display glass on the lid and the keyboard, grilles and trackpad on the
+   base's top surface. The metal body, hinge and desk shadow are drawn in WebGL underneath (gl.js).
+   Laptop coordinates: the hinge line runs along x at y = 0, z = 0; the lid stands up (negative y) and tilts
+   back; the base's top surface lies flat toward the viewer (positive z). */
+#camera { position: absolute; inset: 0; perspective: 2000px; perspective-origin: 50% 45%; }
+#rig, #laptop, .box { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+
+#lid { position: absolute; left: -750px; top: -960px; width: 1500px; height: 960px; transform-origin: 50% 100%;
+       transform: rotateX(16deg); transform-style: preserve-3d; }
+#bezel { position: absolute; inset: 0; border-radius: 30px 30px 8px 8px; background: #050506; box-shadow: inset 0 0 0 1px #1a1b1e; }
+#display { position: absolute; left: 30px; top: 30px; width: 1440px; height: 900px; border-radius: 16px 16px 2px 2px; overflow: hidden; background: #000; }
+#notch { position: absolute; left: 50%; top: 0; width: 180px; height: 30px; margin-left: -90px; background: #08080a;
+         border-radius: 0 0 14px 14px; z-index: 9000; }
+#glass { position: absolute; inset: 0; z-index: 9500; pointer-events: none;
+         background: linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.06) 42%, rgba(255,255,255,0) 54%); }
+
+
+#deck { position: absolute; left: -750px; top: 0; width: 1500px; height: 1040px; transform-origin: 50% 0; transform: rotateX(90deg); }
+#spill { position: absolute; left: 0; right: 0; top: 0; height: 520px; pointer-events: none; z-index: 5;
+         background: radial-gradient(900px 420px at 50% 0%, var(--spill, rgba(120,150,255,0.2)), rgba(0,0,0,0) 75%); mix-blend-mode: multiply; opacity: 0.35; }
+#well { position: absolute; left: 105px; top: 70px; width: 1290px; height: 560px; border-radius: 14px; background: #2b2d31;
+        box-shadow: inset 0 2px 6px rgba(0,0,0,0.5); }
+#keys2 { position: absolute; left: 9px; top: 9px; }
+.krow2 { display: flex; gap: 8px; margin-bottom: 8px; }
+.k { height: 80px; border-radius: 10px; background: #121316; color: #e3e5ea; font-size: 17px; display: flex; align-items: flex-end;
+     justify-content: flex-start; padding: 9px 11px; position: relative; font-family: -apple-system, "Helvetica Neue", sans-serif;
+     box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 2px 0 #050506; }
+.k.fn { height: 40px; font-size: 13px; padding: 6px 9px; }
+.k.center { align-items: center; justify-content: center; font-size: 24px; }
+.k.down { background: var(--accent); color: #fff; transform: translateY(2px);
+          box-shadow: 0 0 26px var(--accent), 0 0 80px var(--accent-soft); }
+.k.mine { box-shadow: inset 0 0 0 2px var(--accent), 0 0 22px var(--accent-soft); color: var(--accent-light); }
+.grille { position: absolute; top: 70px; width: 70px; height: 560px; opacity: 0.6;
+          background-image: radial-gradient(circle, #6d7177 1.3px, transparent 1.7px); background-size: 7px 7px; }
+#trackpad { position: absolute; left: 450px; top: 690px; width: 600px; height: 300px; border-radius: 18px;
+            background: linear-gradient(160deg, #dadde1, #cfd2d6); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08), inset 0 30px 60px rgba(255,255,255,0.25); }
+#thumbnotch { position: absolute; left: 690px; bottom: 0; width: 120px; height: 8px; border-radius: 8px 8px 0 0; background: #b3b7bc; }
