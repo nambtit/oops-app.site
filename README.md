@@ -5,7 +5,7 @@
 <h1 align="center">oops</h1>
 
 <p align="center">
-  Clipboard history, keyboard remapping and display tools for your Mac, in one quiet menu-bar app.<br>
+  Six features in one quiet menu-bar app: Caps Lock shortcuts, key remapping, clipboard history, window layouts, keep awake and a pointer that follows focus.<br>
   <strong><a href="https://nambtit.github.io/oops-app.site/">Website</a></strong> &middot;
   <strong><a href="https://github.com/nambtit/oops-app.site/releases/latest/download/oops.dmg">Download for Mac</a></strong> &middot;
   <a href="https://nambtit.github.io/oops-app.site/#install">How to install</a>
