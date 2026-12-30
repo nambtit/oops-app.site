@@ -1,6 +1,6 @@
 cask "oops" do
-  version "0.2.0"
-  sha256 "f3806626e203843fb3447dd19ef96d7efdcb760e833076da11a512e60055e5e8"
+  version "0.3.0"
+  sha256 "f56b8c355eb6af7cb2bcaae9a0e9765e42d2ff05307fbf7de56338a2021ce7d1"
 
   url "https://github.com/nambtit/oops-app.site/releases/download/v#{version}/oops-#{version}.dmg"
   name "oops"

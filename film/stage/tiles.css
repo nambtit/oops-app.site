@@ -1,0 +1,34 @@
+/* The styles of tiles.js: one moment of a part of oops, drawn inside an element with class "vis" (the icon base rule has no
+   specificity, so the tile sizes win). Colors come
+   from --accent, --accent-ink, --accent-glow, --screen-text, --screen-sub, --sans and --mono. */
+:where(.vis) .icon { width: 64px; height: 64px; border-radius: 15px; position: relative; display: inline-flex; align-items: center; justify-content: center;
+box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 6px 18px rgba(0,0,0,0.35); }
+:where(.vis) .icon svg { width: 60%; height: 60%; }
+.v-row { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.v-cap { display: inline-flex; align-items: center; justify-content: center; height: 44px; min-width: 44px; padding: 0 12px; border-radius: 9px;
+         background: #2a2d34; color: var(--screen-text); font-size: 18px; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.4); }
+.v-cap.acc { background: var(--accent); color: #fff; }
+.v-plus, .v-to { color: var(--screen-sub); font-size: 20px; }
+.v-icon { width: 44px; height: 44px; border-radius: 11px; }
+.v-line { position: absolute; left: 20px; right: 20px; bottom: 10px; font: 13px var(--mono); color: var(--screen-sub); }
+.v-line span { position: relative; } .v-line i { position: absolute; top: 0; width: 2px; height: 17px; background: var(--accent-glow); }
+.vis:has(.v-line) .v-row { bottom: 30px; }
+.v-clips { position: absolute; inset: 8px 12px; display: flex; flex-direction: column; gap: 4px; }
+.v-clips > div { display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 8px; border-radius: 7px; font: 12px var(--mono); color: var(--screen-text); }
+.v-clips > div.on { background: var(--accent); color: #fff; }
+.v-clips b { margin-left: auto; font: 700 10px var(--sans); letter-spacing: 0.08em; background: #fff; color: var(--accent-ink, #157a5f); border-radius: 5px; padding: 2px 5px; }
+.v-mini { width: 18px; height: 18px; border-radius: 5px; box-shadow: none; }
+.v-screen { position: absolute; inset: 12px 40px; border-radius: 6px; border: 1.5px solid #3a3d44; background: #0e1118; }
+.v-win { position: absolute; top: 10%; height: 80%; border-radius: 4px; background: #2a2d34; }
+.v-win.a { background: #2f4f7a; } .v-win.b { background: #4a3a6a; }
+.v-win.on { box-shadow: 0 0 0 2px var(--accent-glow); }
+.v-cursor { position: absolute; width: 14px; height: 19px; margin: -4px 0 0 -2px; }
+.v-menu { position: absolute; left: 0; right: 0; top: 0; height: 26px; background: #22252b; display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 0 10px;
+          font-size: 12px; color: var(--screen-sub); }
+.v-menu img { width: 16px; height: 16px; }
+.vis:has(.v-menu) .v-row { top: 26px; }
+.v-label { color: var(--screen-text); font-size: 16px; }
+.v-switch { width: 40px; height: 24px; border-radius: 12px; background: #4a4d57; position: relative; }
+.v-switch::after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #f2f2f2; }
+.v-switch.on { background: var(--accent); } .v-switch.on::after { left: 19px; }
+.v-ring { width: 30px; height: 30px; border-radius: 50%; -webkit-mask: radial-gradient(circle, transparent 9px, #000 10px); mask: radial-gradient(circle, transparent 9px, #000 10px); }

@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>oops film</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="laptop.css">
+<link rel="stylesheet" href="extra.css">
+<link rel="stylesheet" href="apps.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="tiles.css">
+</head>
+<body>
+<div id="stage">
+  <div id="bg"><div class="blob" id="blob1"></div><div class="blob" id="blob2"></div></div>
+
+  <div id="camera"><div id="rig"><div id="laptop">
+    <div id="deck">
+      <div class="grille" style="left:22px"></div><div class="grille" style="right:22px"></div>
+      <div id="well"><div id="keys2"></div></div>
+      <div id="trackpad"></div><div id="thumbnotch"></div>
+      <div id="spill"></div>
+    </div>
+    <div id="lid"><div id="bezel"></div><div id="display">
+
+      <div id="wallpaper"></div>
+      <div id="menubar">
+        <span style="font-size:16px">&#9679;</span><span class="app" id="appname">Editor</span><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span>
+        <div class="right"><div id="glyph"></div><span>&#9677;</span><span id="clock">Tue 9:41</span></div>
+      </div>
+
+      <div id="apps"></div>
+
+      <div class="win" id="settings"></div>
+
+      <div id="switcher"></div>
+      <div id="toast"><div class="dot">!</div><div>The shortcut <b id="toastKeys"></b> is already used by another app.</div></div>
+      <div id="popup"></div>
+      <svg id="cursor" viewBox="0 0 30 40"><path d="M3 2 L3 32 L10 25 L15 37 L20 35 L15 23 L25 23 Z" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round"/></svg>
+      <div id="notif"></div>
+      <div id="oopsmenu"></div>
+      <div id="logoscreen"></div>
+      <div id="activity"></div>
+      <div class="hint" id="aClip" style="left:330px;top:520px"></div><div class="hint" id="aWindow" style="left:1110px;top:520px"></div><div class="hint" id="aPointer" style="left:330px;top:230px"></div>
+      <div id="notch"></div>
+      <div id="glass"></div>
+    </div></div>
+  </div></div></div>
+
+  <div id="darken"></div>
+  <div id="counter"><span id="counterLabel">app switches today</span><b id="counterValue">0</b></div>
+  <div id="slot"><div class="head">Clipboard</div><div id="slotcards"></div></div>
+  <div id="clipstack"><div class="head"><img src="../assets/glyph.png" width="22" height="22"> oops clipboard</div><div id="cards"></div></div>
+  <div id="tools"></div>
+  <div id="particles"></div>
+  <div id="stats"></div>
+  <div id="chip"></div>
+  <div id="veil"></div>
+  <div id="features"></div>
+  <div id="keycast"></div>
+  <div id="topband"></div>
+  <div id="eyebrow"></div>
+  <div id="caption"></div>
+  <div id="flow"></div>
+  <div id="credit"></div>
+  <div id="endcard"></div>
+  <div id="vignette"></div>
+  <div id="bars"><div class="bar" id="barTop" style="top:0"></div><div class="bar" id="barBottom" style="bottom:0"></div></div>
+  <div id="fade"></div>
+</div>
+<script src="common.js"></script>
+<script src="apps.js"></script>
+<script src="tiles.js"></script>
+<script src="data.js"></script>
+<script src="content.js"></script>
+<script src="overlays.js"></script>
+<script src="render.js"></script>
+<script src="cues.js"></script>
+<script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "three/addons/": "../vendor/three/addons/"}}</script>
+<script type="module" src="gl.js"></script>
+</body>
+</html>

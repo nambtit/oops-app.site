@@ -3,15 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>oops - Caps Lock shortcuts, key remapping, clipboard history and window layouts for your Mac</title>
-  <meta name="description" content="oops is a quiet menu-bar app for macOS with six features: Caps Lock shortcuts, key remapping, clipboard history, window layouts, keep awake and a pointer that follows focus. Free.">
+  <title>oops - one flow for your Mac: Caps Lock shortcuts, clipboard history, window layouts</title>
+  <meta name="description" content="oops is one flow for your Mac in a quiet menu-bar app: reach any app with Caps Lock shortcuts and key remapping, carry every copy with clipboard history, arrange windows and the pointer, and keep going with keep awake. Use any part, or all of it. Free.">
   <meta name="color-scheme" content="light dark">
   <meta property="og:title" content="oops for Mac">
-  <meta property="og:description" content="Six features in one quiet menu-bar app. Made for one real workflow. Free for yours.">
+  <meta property="og:description" content="One flow for your Mac: reach, carry, arrange, keep going. Use any part, or all of it. Free.">
   <meta property="og:image" content="assets/icon-512.png">
   <link rel="icon" type="image/png" href="assets/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="film/stage/tiles.css">
   <link rel="stylesheet" href="assets/style.css">
+  <script>
+    // The theme the visitor picked last time, applied before the page paints; none set means follow the system.
+    try { var theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch (e) {}
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -23,13 +28,14 @@
         <span>oops</span>
       </a>
       <nav aria-label="Main">
-        <a href="#features">Features</a>
+        <a href="#flow">How it works</a>
         <a href="#install">Install</a>
         <a href="#faq">FAQ</a>
         <a href="#report">Report a problem</a>
         <a href="#sponsor">Sponsor</a>
         <a class="nav-download" href="#download">Download</a>
       </nav>
+      <button type="button" class="theme-toggle" aria-label="Switch to light mode"></button>
     </div>
   </header>
 
@@ -40,7 +46,7 @@
         <img class="hero-icon" src="assets/icon-512.png" alt="The oops app icon: a banana tree" width="200" height="200">
         <div>
           <h1>oops</h1>
-          <p class="lead">Six features in one quiet menu-bar app. Made for one real workflow. Free for yours.</p>
+          <p class="lead">One flow for your Mac: reach, carry, arrange, keep going. Use any part, or all of it. Free.</p>
           <div class="cta">
             <!-- RELEASE: the download link and version below are updated with each release. -->
             <a class="button" id="download-button" href="https://github.com/nambtit/oops-app.site/releases/latest/download/oops.dmg">Download for Mac</a>
@@ -51,7 +57,7 @@
             <li><a href="#done">Open it, click <strong>Done</strong></a></li>
             <li><a href="#open-anyway"><strong>Open Anyway</strong> in Privacy &amp; Security</a></li>
           </ol>
-          <p class="fineprint facts"><span>Version <span data-version>0.2.0</span></span> <span>macOS 15 or later</span>
+          <p class="fineprint facts"><span>Version <span data-version>0.3.0</span></span> <span>macOS 15 or later</span>
             <span>Apple silicon</span> <span>Free (MIT License)</span></p>
           <p class="fineprint facts"><a href="https://github.com/nambtit/oops-app.site/releases">Release notes</a>
             <a href="#sponsor">Sponsor oops</a></p>
@@ -62,54 +68,67 @@
     <!-- Film -->
     <section id="film" class="section film-section">
       <div class="wrap">
+        <div class="film-frame" data-live="film/stage/stage.html" data-audio="film/audio/soundtrack.m4a" data-poster-t="74.6">
         <video class="film" controls preload="none" playsinline width="1920" height="1080"
                poster="assets/video/oops-film-poster.jpg"
                aria-label="oops in 90 seconds: fixing a checkout incident with Caps Lock shortcuts, key remapping, clipboard history, window layouts, keep awake and the pointer following focus">
           <source src="assets/video/oops-film.mp4" type="video/mp4">
           <a href="assets/video/oops-film.mp4">Watch the film (MP4, 21 MB)</a>
         </video>
+        </div>
+        <nav class="chapters" aria-label="Film chapters">
+          <button type="button" data-t="0">The problem</button>
+          <button type="button" data-t="17">Reach</button>
+          <button type="button" data-t="25.7">Reach and arrange</button>
+          <button type="button" data-t="36.3">Carry</button>
+          <button type="button" data-t="58.5">Reach and carry</button>
+          <button type="button" data-t="67.4">One flow</button>
+        </nav>
         <p class="fineprint center">oops in 90 seconds, with sound. Music: "Dreamer" by Kevin MacLeod
           (<a href="https://incompetech.com">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
       </div>
     </section>
 
-    <!-- Features -->
-    <section id="features" class="section">
+    <!-- The flow -->
+    <section id="flow" class="section">
       <div class="wrap">
-        <h2 class="center">Six features. One app.</h2>
-        <div class="cards">
-          <figure class="card">
-            <img src="assets/film/capslock.jpg" alt="A laptop keyboard with the Caps Lock key lit" width="1280" height="720" loading="lazy">
-            <figcaption><h3>Caps Lock shortcuts</h3><p>Hold Caps Lock, open any app.</p></figcaption>
-          </figure>
-          <figure class="card">
-            <img src="assets/film/windows.jpg" alt="An editor full screen, opened with Caps Lock and E" width="1280" height="720" loading="lazy">
-            <figcaption><h3>Window layouts</h3><p>Halves or full screen, any display.</p></figcaption>
-          </figure>
-          <figure class="card">
-            <img src="assets/film/clipboard.jpg" alt="The clipboard popup stepping back through three copies in a code editor" width="1280" height="720" loading="lazy">
-            <figcaption><h3>Clipboard history</h3><p>Every copy, a comma away.</p></figcaption>
-          </figure>
-          <figure class="card">
-            <img src="assets/film/remapping.jpg" alt="Right Command pressed as Home in a code editor" width="1280" height="720" loading="lazy">
-            <figcaption><h3>Key remapping</h3><p>Right Command is Home.</p></figcaption>
-          </figure>
-          <figure class="card">
-            <img src="assets/film/keepawake.jpg" alt="The keep awake switch, led from the oops icon in the menu bar" width="1280" height="720" loading="lazy">
-            <figcaption><h3>Keep awake</h3><p>No sleep mid-build.</p></figcaption>
-          </figure>
-          <figure class="card">
-            <img src="assets/film/pointer.jpg" alt="The pointer moving into the window that gains focus" width="1280" height="720" loading="lazy">
-            <figcaption><h3>Pointer follows focus</h3><p>The pointer comes along.</p></figcaption>
-          </figure>
-        </div>
+        <h2 class="center">One flow, four moves.</h2>
+        <p class="center flow-sub">Use any part, or all of it.</p>
+        <ul class="flow">
+          <li>
+            <div class="flow-vis" data-tiles="caps remap" aria-hidden="true"></div>
+            <h3>Reach</h3>
+            <p><strong>Caps Lock shortcuts</strong> Hold Caps Lock, open any app.</p>
+            <p><strong>Key remapping</strong> Right Command is Home.</p>
+          </li>
+          <li>
+            <div class="flow-vis" data-tiles="clip:6" aria-hidden="true"></div>
+            <h3>Carry</h3>
+            <p><strong>Clipboard history</strong> Every copy, a comma away. Pin what you reuse.</p>
+          </li>
+          <li>
+            <div class="flow-vis" data-tiles="windows pointer" aria-hidden="true"></div>
+            <h3>Arrange</h3>
+            <p><strong>Window layouts</strong> Halves or full screen, any display.</p>
+            <p><strong>Pointer follows focus</strong> The pointer comes along.</p>
+          </li>
+          <li>
+            <div class="flow-vis" data-tiles="awake" aria-hidden="true"></div>
+            <h3>Keep going</h3>
+            <p><strong>Keep awake</strong> No sleep mid-build.</p>
+            <p><strong>Overview</strong> What runs, and every shortcut.</p>
+          </li>
+        </ul>
+        <p class="center flow-together">Together, on keys you pick: one reach to the terminal (Option + ` is a one-hand stretch), copy,
+          back to the editor, paste. Editor and terminal side by side, and the Mac awake until the build is done.
+          Every shortcut is yours to set.</p>
 
         <h2 class="center trust-title">Powerful access. Nothing leaves your Mac.</h2>
         <ul class="trust">
-          <li><strong>Offline</strong><span>The build fails on network code</span></li>
-          <li><strong>Free</strong><span>No account. No tracking.</span></li>
-          <li><strong>Local</strong><span>History only you can read</span></li>
-          <li><strong>Never saved</strong><span>Password manager copies</span></li>
+          <li><svg class="trust-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4.5 9.5a11 11 0 0 1 4-2.6M12 6.5a11 11 0 0 1 7.5 3M7.5 12.8a6.5 6.5 0 0 1 2.3-1.4M14.5 11.6a6.5 6.5 0 0 1 2 1.2M10.4 16.2a2.4 2.4 0 0 1 3.2 0M3.5 3.5l17 17"/></svg><strong>Offline</strong><span>The build fails on network code</span></li>
+          <li><svg class="trust-icon" viewBox="0 0 24 24" aria-hidden="true"><circle fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="8.5" r="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5M3.5 3.5l17 17"/></svg><strong>Free</strong><span>No account. No tracking.</span></li>
+          <li><svg class="trust-icon" viewBox="0 0 24 24" aria-hidden="true"><rect fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" x="5" y="10.5" width="14" height="10" rx="2"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg><strong>Local</strong><span>History only you can read</span></li>
+          <li><svg class="trust-icon" viewBox="0 0 24 24" aria-hidden="true"><circle fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" cx="8" cy="14" r="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M10.5 11.5L19 3M16 6l2.5 2.5M13.5 8.5l2 2M3.5 3.5l17 17"/></svg><strong>Never saved</strong><span>Password manager copies</span></li>
         </ul>
       </div>
     </section>
@@ -239,12 +258,41 @@ brew install --cask nambtit/oops/oops</code></pre>
 
   <footer class="bottom">
     <div class="wrap bottom-row">
-      <p>&copy; 2026 nambtit. oops is free, under the <a href="https://opensource.org/license/mit">MIT License</a>.
+      <p>&copy; 2027 nambtit. oops is free, under the <a href="https://opensource.org/license/mit">MIT License</a>.
         <a href="#report">Report a problem</a> &middot; <a href="#sponsor">Sponsor oops</a></p>
       <p>Inspired by Microsoft PowerToys, Flycut and KeepingYouAwake. Not affiliated with Apple.</p>
     </div>
   </footer>
+  <script>window.TILE_ASSETS = "film/assets/";</script>
+  <script src="film/stage/common.js" defer></script>
+  <script src="film/stage/apps.js" defer></script>
+  <script src="film/stage/tiles.js" defer></script>
+  <script src="assets/flow.js" defer></script>
+  <script src="assets/film.js" defer></script>
   <script>
+    // The theme toggle: flips between light and dark and remembers the choice.
+    (function () {
+      var button = document.querySelector(".theme-toggle");
+      var sun = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+      var moon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+      function current() {
+        return document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      }
+      function show() {
+        var dark = current() === "dark";
+        button.innerHTML = dark ? sun : moon;
+        button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      }
+      button.addEventListener("click", function () {
+        var next = current() === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        show();
+      });
+      matchMedia("(prefers-color-scheme: dark)").addEventListener("change", show);
+      show();
+    })();
+
     // After the download starts, the page moves to the install steps and says the file is on its way.
     document.getElementById("download-button").addEventListener("click", function () {
       document.body.classList.add("downloading");
