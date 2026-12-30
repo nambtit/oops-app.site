@@ -27,7 +27,7 @@
         <a href="#install">Install</a>
         <a href="#faq">FAQ</a>
         <a href="#report">Report a problem</a>
-        <a href="#support">Support</a>
+        <a href="#sponsor">Sponsor</a>
         <a class="nav-download" href="#download">Download</a>
       </nav>
     </div>
@@ -43,11 +43,18 @@
           <p class="lead">Six features in one quiet menu-bar app. Made for one real workflow. Free for yours.</p>
           <div class="cta">
             <!-- RELEASE: the download link and version below are updated with each release. -->
-            <a class="button" href="https://github.com/nambtit/oops-app.site/releases/latest/download/oops.dmg">Download for Mac</a>
+            <a class="button" id="download-button" href="https://github.com/nambtit/oops-app.site/releases/latest/download/oops.dmg">Download for Mac</a>
             <a class="button secondary" href="#install">How to install</a>
           </div>
-          <p class="fineprint">Version <span data-version>0.2.0</span> &middot; macOS 15 Sequoia or later &middot; Apple silicon &middot; Free (MIT License)</p>
-          <p class="fineprint"><a href="https://github.com/nambtit/oops-app.site/releases">All releases and release notes</a></p>
+          <ol class="quick-steps" aria-label="After downloading">
+            <li><a href="#drag">Drag oops to Applications</a></li>
+            <li><a href="#done">Open it, click <strong>Done</strong></a></li>
+            <li><a href="#open-anyway"><strong>Open Anyway</strong> in Privacy &amp; Security</a></li>
+          </ol>
+          <p class="fineprint facts"><span>Version <span data-version>0.2.0</span></span> <span>macOS 15 or later</span>
+            <span>Apple silicon</span> <span>Free (MIT License)</span></p>
+          <p class="fineprint facts"><a href="https://github.com/nambtit/oops-app.site/releases">Release notes</a>
+            <a href="#sponsor">Sponsor oops</a></p>
         </div>
       </div>
     </section>
@@ -111,24 +118,33 @@
     <section id="install" class="section">
       <div class="wrap narrow">
         <h2>Install</h2>
+        <p class="download-started" role="status">oops.dmg is downloading. Three steps to open it.</p>
         <ol class="steps">
-          <li>
-            <h3>Download</h3>
-            <p><a href="https://github.com/nambtit/oops-app.site/releases/latest/download/oops.dmg">oops.dmg</a>, then drag
-              oops into Applications.</p>
+          <li id="drag">
+            <h3>Drag oops to Applications</h3>
+            <p>Open <a href="https://github.com/nambtit/oops-app.site/releases/latest/download/oops.dmg">oops.dmg</a> from
+              Downloads and drag oops onto the Applications folder.</p>
           </li>
-          <li>
-            <h3>Open Anyway, once</h3>
-            <p>oops is not notarized yet. Open it, click <strong>Done</strong>, then <strong>System Settings &gt; Privacy &amp;
-              Security &gt; Open Anyway</strong>.</p>
+          <li id="done">
+            <h3>Open it, and click Done</h3>
+            <p>oops is not notarized by Apple yet, so the first time macOS stops it. Click <strong>Done</strong>, the grey
+              button, not the blue Move to Trash.</p>
+            <img class="install-shot dialog" src="assets/install/not-opened.png" width="280" height="310"
+                 alt="The macOS dialog: oops.app Not Opened. Apple could not verify oops.app is free of malware. Buttons: Move to Trash (blue) and Done.">
+          </li>
+          <li id="open-anyway">
+            <h3>Click Open Anyway</h3>
+            <p>Open <strong>System Settings &gt; Privacy &amp; Security</strong>, scroll down to Security, click
+              <strong>Open Anyway</strong> and confirm with your password. Only once per version.</p>
+            <img class="install-shot" src="assets/install/open-anyway.png" width="495" height="152"
+                 alt="System Settings, Privacy and Security: oops.app was blocked to protect your Mac, with an Open Anyway button.">
+            <p class="fineprint">This step goes away once oops is notarized. <a href="#sponsor">Sponsor it</a>: notarization
+              costs 99 US dollars a year.</p>
           </li>
           <li>
             <h3>Follow the welcome</h3>
-            <p>Pick your shortcuts, then allow <strong>Accessibility</strong> and <strong>paste access</strong>.</p>
-          </li>
-          <li>
-            <h3>Use it</h3>
-            <p>Hold <kbd>&#x2325;</kbd><kbd>&#x2318;</kbd>, tap <kbd>,</kbd> to step through copies, let go to paste.</p>
+            <p>Pick your shortcuts, then allow <strong>Accessibility</strong> and <strong>paste access</strong>. Then hold
+              <kbd>&#x2325;</kbd><kbd>&#x2318;</kbd> and tap <kbd>,</kbd> to step through your copies.</p>
           </li>
         </ol>
         <p>Homebrew:</p>
@@ -159,7 +175,7 @@ brew install --cask nambtit/oops/oops</code></pre>
           <p>Notarizing needs an Apple Developer membership (99 US dollars a year), which this free project cannot afford
             yet. oops is signed with its own certificate, the same for every release, so permissions survive updates.
             Each release lists its SHA-256: <code>shasum -a 256 ~/Downloads/oops.dmg</code>. If enough people
-            <a href="#support">sponsor oops</a>, the next release will be notarized.</p>
+            <a href="#sponsor">sponsor oops</a>, the next release will be notarized.</p>
         </details>
         <details>
           <summary>Does oops send my clipboard or keystrokes anywhere?</summary>
@@ -199,16 +215,22 @@ brew install --cask nambtit/oops/oops</code></pre>
       </div>
     </section>
 
-    <!-- Support -->
-    <section id="support" class="section alt">
+    <!-- Sponsor -->
+    <section id="sponsor" class="section alt">
       <div class="wrap narrow support-row">
         <div>
-          <h2>Support oops</h2>
-          <p class="section-lead">Free, no ads, no tracking. If it saves you time, chip in.</p>
+          <h2>Sponsor oops</h2>
+          <p class="section-lead">oops is free, made by one person in spare time. It needs your help to grow.</p>
+          <ul class="funds">
+            <li><strong>99 US dollars a year</strong> pays for the Apple Developer membership that lets oops be notarized,
+              so nobody has to click <a href="#open-anyway">Open Anyway</a> again.</li>
+            <li><strong>Every new macOS</strong> needs fixes; your sponsorship pays for the time to keep oops working.</li>
+          </ul>
           <div class="cta">
             <a class="button" href="https://github.com/sponsors/nambtit">&#x2665; Sponsor on GitHub</a>
             <a class="button secondary" href="https://wise.com/pay/me/namb19">Tip with Wise</a>
           </div>
+          <p class="fineprint">Monthly or once, any amount. Thank you.</p>
         </div>
         <img class="qr" src="assets/wise-qr.png" alt="QR code that opens the Wise payment page for @namb19" width="199" height="240">
       </div>
@@ -218,9 +240,16 @@ brew install --cask nambtit/oops/oops</code></pre>
   <footer class="bottom">
     <div class="wrap bottom-row">
       <p>&copy; 2026 nambtit. oops is free, under the <a href="https://opensource.org/license/mit">MIT License</a>.
-        <a href="#report">Report a problem</a> &middot; <a href="#support">Support oops</a></p>
+        <a href="#report">Report a problem</a> &middot; <a href="#sponsor">Sponsor oops</a></p>
       <p>Inspired by Microsoft PowerToys, Flycut and KeepingYouAwake. Not affiliated with Apple.</p>
     </div>
   </footer>
+  <script>
+    // After the download starts, the page moves to the install steps and says the file is on its way.
+    document.getElementById("download-button").addEventListener("click", function () {
+      document.body.classList.add("downloading");
+      setTimeout(function () { document.getElementById("install").scrollIntoView({ behavior: "smooth" }); }, 300);
+    });
+  </script>
 </body>
 </html>
