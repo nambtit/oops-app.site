@@ -1,9 +1,10 @@
-// The film. The page shows the video; on a Mac, iPhone or iPad with WebGL it plays the film live instead: the
-// film's own HTML stage (film/stage/stage.html) in a 1920x1080 frame scaled to fit, each frame drawn with
-// renderAt(t) at the soundtrack's position, so picture and sound cannot drift. The live film is a fraction of the
-// video's size and sharp at any width. It falls back to the video, at the same moment, when the stage cannot be
-// loaded or cannot keep up. Chapter buttons jump to a moment in either. ?video forces the video, ?live the live
-// film on any device.
+// The film. The page shows the video; on a Mac with WebGL it plays the film live instead: the film's own HTML
+// stage (film/stage/stage.html) in a 1920x1080 frame scaled to fit, each frame drawn with renderAt(t) at the
+// soundtrack's position, so picture and sound cannot drift. The live film is a fraction of the video's size and
+// sharp at any width. It falls back to the video, at the same moment, when the stage cannot be loaded or cannot
+// keep up. iPhone and iPad always get the video: the stage's layers outgrow their memory for one tab, and Safari
+// closes the page. Chapter buttons jump to a moment in either. ?video forces the video, ?live the live film on any
+// device.
 (function () {
   "use strict";
   var holder = document.querySelector(".film-frame");
@@ -26,12 +27,13 @@
     });
   });
 
-  var apple = /Mac|iPhone|iPad|iPod/.test(navigator.platform) || /Macintosh|iPhone|iPad/.test(navigator.userAgent);
+  // iPadOS reports a Mac platform too; only a Mac has no touch points.
+  var mac = /Mac/.test(navigator.platform) && navigator.maxTouchPoints === 0;
   var webgl = (function () {
     try { return !!document.createElement("canvas").getContext("webgl2"); } catch (e) { return false; }
   })();
   var reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var wanted = params.has("live") || (apple && webgl && !reduceMotion && !params.has("video"));
+  var wanted = params.has("live") || (mac && webgl && !reduceMotion && !params.has("video"));
   if (!wanted) return;
 
   var ICONS = {
