@@ -1,0 +1,26 @@
+# oops
+
+> oops is one flow for your Mac in a quiet menu-bar app: reach any app with Caps Lock shortcuts and key remapping, carry every copy with clipboard history, arrange windows and the pointer, and keep going with keep awake. Use any part, or all of it. Free (MIT License), no account, no tracking, no network connections.
+
+Requirements: macOS 15 or later, Apple silicon. oops is not notarized by Apple yet, so the first launch needs Open Anyway in System Settings > Privacy & Security, once per version.
+
+## The four moves
+
+- Reach: Caps Lock shortcuts (hold Caps Lock, tap a key, open any app) and key remapping (for example Right Command as Home), each shortcut on keys you pick.
+- Carry: clipboard history. Every copy a shortcut away, pinned items for text you reuse, password manager copies never saved. History stays in a file only you can read.
+- Arrange: window layouts (left, right, top or bottom half, fill, center, full screen, next display) on keys you pick, and the pointer following focus to the window you switch to.
+- Keep going: keep awake, so the Mac does not sleep mid-build, and an overview of what runs and every shortcut.
+
+## Install
+
+- [Download oops.dmg](https://github.com/nambtit/oops-app.site/releases/latest/download/oops.dmg): drag oops to Applications, open it, click Done, then Open Anyway in Privacy & Security.
+- Homebrew: `brew tap nambtit/oops https://github.com/nambtit/oops-app.site`, `brew trust nambtit/oops`, `brew install --cask nambtit/oops/oops`.
+- [Release notes](https://github.com/nambtit/oops-app.site/releases): every version with its SHA-256.
+
+## Pages
+
+- [Home](https://nambtit.github.io/oops-app.site/): the film, the four moves, install steps and questions.
+- [Questions](https://nambtit.github.io/oops-app.site/#faq): notarization, privacy, Caps Lock, Accessibility, Intel Macs.
+- [Report a bug](https://github.com/nambtit/oops-app.site/issues/new?template=bug_report.yml)
+- [Suggest an idea](https://github.com/nambtit/oops-app.site/issues/new?template=feature_request.yml)
+- [Sponsor oops](https://github.com/sponsors/nambtit): pays for notarization and for keeping oops working on each new macOS.
